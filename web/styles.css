@@ -324,9 +324,83 @@ button, .btn-link {
   display: inline-block;
 }
 .badge-secop { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.badge-para_llamar { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
 .badge-gran_empresa { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
 .badge-negocio_local { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
 .badge-noticia_expansion { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+.badge-alto { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+.badge-medio { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+
+.btn-nav-call {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+/* LISTA PARA LLAMAR */
+.call-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.call-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .call-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.call-main h3 {
+  font-size: 16px;
+  margin: 6px 0 4px;
+}
+
+.call-meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.call-contact {
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.call-phone {
+  font-size: 16px;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+.call-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.call-status-select {
+  width: auto;
+  min-width: 155px;
+  margin-bottom: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+}
 
 .status-pill {
   font-size: 11px;

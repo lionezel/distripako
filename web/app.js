@@ -62,6 +62,7 @@ const btnCopyWa = document.getElementById("btn-copy-wa");
 
 const TIPO_LABELS = {
   secop: "SECOP II",
+  para_llamar: "📞 Para Llamar",
   gran_empresa: "Gran Empresa",
   negocio_local: "Local Medellín",
   noticia_expansion: "Radar Noticias",

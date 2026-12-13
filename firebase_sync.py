@@ -120,7 +120,7 @@ def _normalizar_empresa_a_lead(emp: Dict[str, Any]) -> Tuple[str, Dict[str, Any]
     data = {
         "tipo": tipo,
         "fuente": emp.get("fuente", "Prospección"),
-        "relevancia": "ALTA" if (emp.get("correo") or emp.get("ingresos_billones_cop", 0) >= 0.05) else "MEDIA",
+        "relevancia": emp.get("potencial_nivel") or ("ALTA" if (emp.get("correo") or emp.get("ingresos_billones_cop", 0) >= 0.05) else "MEDIA"),
         "nombre": emp.get("nombre", ""),
         "subtitulo": f"{propuesta['sector_legible']} · {emp.get('ciudad', 'Medellín')}",
         "descripcion": emp.get("direccion") or f"Macrosector: {emp.get('macrosector', '')}",
@@ -131,10 +131,17 @@ def _normalizar_empresa_a_lead(emp: Dict[str, Any]) -> Tuple[str, Dict[str, Any]
         "nicho_dotacion": emp.get("nicho_dotacion", "corporativo"),
         "presupuesto_cop": 0.0,
         "ingresos_billones_cop": float(emp.get("ingresos_billones_cop") or 0.0),
+        "num_empleados": int(emp.get("num_empleados") or 0),
+        "capacidad_info": emp.get("capacidad_info", ""),
+        "contacto_nombre": emp.get("contacto_nombre", ""),
+        "potencial_score": int(emp.get("potencial_score") or 50),
+        "potencial_nivel": emp.get("potencial_nivel", "MEDIO"),
+        "guion_llamada": emp.get("guion_llamada", ""),
         "estado_secop": "",
         "fase_secop": "",
         "fecha_publicacion": emp.get("fecha_publicacion") or emp.get("anio_corte") or "",
         "telefono": emp.get("telefono", ""),
+        "celular": emp.get("celular", ""),
         "correo": emp.get("correo", ""),
         "sitio_web": emp.get("sitio_web", ""),
         "url_externa": emp.get("sitio_web", ""),
@@ -175,6 +182,7 @@ def sincronizar_leads_firestore(
 
         if not snap.exists:
             payload["estado"] = "Nuevo"
+            payload["resultado_llamada"] = "Pendiente"
             payload["notas"] = ""
             payload["creado_en"] = firestore.SERVER_TIMESTAMP
             payload["creado_en_iso"] = ahora_iso

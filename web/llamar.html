@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Lista para Llamar — Distripako CRM</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="auth-gate" class="login-wrapper hidden">
+    <div class="login-card" style="text-align:center;">
+      <div class="brand-badge">DISTRIPAKO · LLAMADAS</div>
+      <h1>Inicia sesión primero</h1>
+      <p class="subtitle">Para ver tu lista privada de empresas para llamar, inicia sesión en el panel principal.</p>
+      <a href="index.html" class="btn-link btn-primary full-width">Ir a Iniciar Sesión</a>
+    </div>
+  </div>
+
+  <div id="call-app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-dot"></span>
+        <div>
+          <h2>📞 Lista para Llamar (Alto Potencial)</h2>
+          <span class="bot-status">Empresas con teléfono real ordenadas por potencial de dotación</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html" class="btn-link btn-secondary btn-nav-call">📊 Panel General</a>
+        <button id="btn-export-csv" class="btn-primary btn-nav-call">⬇️ Descargar Excel/CSV</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Empresas con Teléfono</span>
+          <strong id="kpi-call-total" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card highlight-new">
+          <span class="kpi-label">Potencial ALTO (75+ pts)</span>
+          <strong id="kpi-call-alto" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Pendientes por llamar</span>
+          <strong id="kpi-call-pendientes" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card highlight-win">
+          <span class="kpi-label">Pidieron cotización / Muestras</span>
+          <strong id="kpi-call-interesados" class="kpi-value">0</strong>
+        </div>
+      </section>
+
+      <!-- FILTROS -->
+      <section class="filters-bar">
+        <div class="tabs" id="potencial-tabs">
+          <button class="tab active" data-pot="todos">Todos los niveles</button>
+          <button class="tab" data-pot="ALTO">🔥 Potencial ALTO</button>
+          <button class="tab" data-pot="MEDIO">⭐ Potencial MEDIO</button>
+          <button class="tab" data-pot="salud">🏥 Clínicas / IPS</button>
+          <button class="tab" data-pot="restaurantes_hoteles">🍽️ Hoteles / Restaurantes</button>
+        </div>
+
+        <div class="filter-inputs">
+          <input id="call-search" type="search" placeholder="Buscar por empresa, gerente, ciudad o teléfono..." />
+          <select id="call-result-filter">
+            <option value="todos">Resultado: Todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="No contestó">No contestó</option>
+            <option value="Volver a llamar">Volver a llamar</option>
+            <option value="Pidió cotización">Pidió cotización</option>
+            <option value="Agendó muestras">Agendó muestras</option>
+            <option value="No interesado">No interesado</option>
+            <option value="Ganado">Ganado</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- LISTADO PARA LLAMAR -->
+      <section id="call-list" class="call-list"></section>
+      <div id="call-empty" class="empty-state hidden">
+        No hay empresas con teléfono que coincidan con este filtro.
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE GUIÓN DE LLAMADA Y NOTAS -->
+  <div id="script-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="script-badge" class="badge badge-alto"></span>
+          <h3 id="script-title"></h3>
+          <p id="script-sub" class="muted"></p>
+        </div>
+        <button id="script-close" class="btn-icon">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="draft-section">
+          <div class="draft-header">
+            <strong>🎯 Guión rápido de llamada (20 segundos)</strong>
+          </div>
+          <pre id="script-text" class="draft-box" style="max-height:260px;"></pre>
+        </div>
+
+        <div class="crm-section">
+          <label for="script-notes">Notas de la llamada</label>
+          <textarea id="script-notes" rows="3" placeholder="Ej. Contestó recepción, me dio el correo de compras@..., llamar el jueves a las 10am..."></textarea>
+          <button id="btn-save-notes" class="btn-primary">Guardar nota</button>
+          <span id="notes-feedback" class="save-feedback"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="llamar.js"></script>
+</body>
+</html>
