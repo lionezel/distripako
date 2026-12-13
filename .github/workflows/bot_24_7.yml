@@ -1,0 +1,36 @@
+name: Bot Comercial Distripako 24/7
+
+on:
+  schedule:
+    # Corre automáticamente cada 6 horas todos los días (UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      departamento:
+        description: "Departamento a consultar (Antioquia o TODOS)"
+        required: false
+        default: "Antioquia"
+
+jobs:
+  buscar-y-sincronizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar Bot 24/7 y subir leads nuevos a Firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          DEPTO="${{ github.event.inputs.departamento || 'Antioquia' }}"
+          python sync_bot.py --depto "$DEPTO"
