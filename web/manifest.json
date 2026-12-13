@@ -1,0 +1,10 @@
+{
+  "name": "Distripako CRM — Leads 24/7",
+  "short_name": "Distripako",
+  "description": "Bandeja de clientes potenciales y licitaciones de dotaciones en tiempo real",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "es-CO"
+}

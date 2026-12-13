@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Distripako CRM — Radar de Clientes 24/7</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <section id="login-screen" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-badge">DISTRIPAKO · COLOMBIA</div>
+      <h1>Radar de Clientes 24/7</h1>
+      <p class="subtitle">
+        Licitaciones SECOP II, Grandes Empresas, Negocios Locales y Señales de Expansión en tiempo real.
+      </p>
+
+      <div id="config-warning" class="alert-warning hidden">
+        <strong>Falta conectar tu Firebase:</strong> Pega las llaves de tu app web en
+        <code>web/firebase-config.js</code>. También puedes explorar el modo demo abajo.
+      </div>
+
+      <form id="login-form">
+        <label>Correo electrónico</label>
+        <input id="login-email" type="email" placeholder="ventas@distripako.com" required />
+
+        <label>Contraseña</label>
+        <input id="login-password" type="password" placeholder="••••••••" required />
+
+        <button type="submit" class="btn-primary full-width">Entrar al Panel</button>
+      </form>
+
+      <button id="btn-demo-mode" type="button" class="btn-secondary full-width" style="margin-top: 10px;">
+        Ver Vista Previa (Modo Demo)
+      </button>
+
+      <p id="login-error" class="error-text hidden"></p>
+    </div>
+  </section>
+
+  <!-- PANEL PRINCIPAL CRM -->
+  <div id="app-screen" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-dot"></span>
+        <div>
+          <h2>Distripako CRM</h2>
+          <span id="bot-status" class="bot-status">Conectado en tiempo real</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="user-email-badge" class="user-pill"></span>
+        <button id="btn-logout" class="btn-ghost">Salir</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Leads</span>
+          <strong id="kpi-total" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card highlight-new">
+          <span class="kpi-label">Nuevos sin contactar</span>
+          <strong id="kpi-nuevos" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Licitaciones SECOP II</span>
+          <strong id="kpi-secop" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card highlight-win">
+          <span class="kpi-label">En Negociación / Ganados</span>
+          <strong id="kpi-negociacion" class="kpi-value">0</strong>
+        </div>
+      </section>
+
+      <!-- FILTROS -->
+      <section class="filters-bar">
+        <div class="tabs" id="source-tabs">
+          <button class="tab active" data-type="todos">Todos</button>
+          <button class="tab" data-type="secop">SECOP II</button>
+          <button class="tab" data-type="gran_empresa">Grandes Empresas</button>
+          <button class="tab" data-type="negocio_local">Locales Medellín</button>
+          <button class="tab" data-type="noticia_expansion">Radar Noticias</button>
+        </div>
+
+        <div class="filter-inputs">
+          <input id="search-input" type="search" placeholder="Buscar empresa, ciudad, NIT o palabra clave..." />
+          <select id="status-filter">
+            <option value="todos">Estado: Todos</option>
+            <option value="Nuevo">Nuevo</option>
+            <option value="Contactado">Contactado</option>
+            <option value="Muestra enviada">Muestra enviada</option>
+            <option value="Cotizado">Cotizado</option>
+            <option value="En negociación">En negociación</option>
+            <option value="Ganado">Ganado</option>
+            <option value="Descartado">Descartado</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- LISTA DE LEADS -->
+      <section id="leads-grid" class="leads-grid"></section>
+      <div id="empty-state" class="empty-state hidden">
+        No hay clientes potenciales que coincidan con este filtro todavía.
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE DETALLE Y ACCIONES -->
+  <div id="lead-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-badge" class="badge"></span>
+          <h3 id="modal-title"></h3>
+          <p id="modal-subtitle" class="muted"></p>
+        </div>
+        <button id="modal-close" class="btn-icon" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-meta" class="meta-grid"></div>
+
+        <div class="action-buttons" id="modal-actions"></div>
+
+        <div class="crm-section">
+          <label for="modal-status">Estado en tu embudo de ventas</label>
+          <select id="modal-status">
+            <option value="Nuevo">Nuevo</option>
+            <option value="Contactado">Contactado</option>
+            <option value="Muestra enviada">Muestra enviada</option>
+            <option value="Cotizado">Cotizado</option>
+            <option value="En negociación">En negociación</option>
+            <option value="Ganado">Ganado</option>
+            <option value="Descartado">Descartado</option>
+          </select>
+
+          <label for="modal-notes" style="margin-top: 12px;">Notas de seguimiento / negociación</label>
+          <textarea id="modal-notes" rows="3" placeholder="Ej. Hablé con María de Compras, enviar muestras de dril el martes..."></textarea>
+          <button id="btn-save-crm" class="btn-primary" style="margin-top: 10px;">Guardar cambios</button>
+          <span id="save-feedback" class="save-feedback"></span>
+        </div>
+
+        <div class="draft-section">
+          <div class="draft-header">
+            <strong>Correo personalizado listo</strong>
+            <button id="btn-copy-email" class="btn-ghost-sm">Copiar correo</button>
+          </div>
+          <pre id="modal-email-body" class="draft-box"></pre>
+
+          <div class="draft-header" style="margin-top: 12px;">
+            <strong>Mensaje corto WhatsApp / LinkedIn</strong>
+            <button id="btn-copy-wa" class="btn-ghost-sm">Copiar mensaje</button>
+          </div>
+          <pre id="modal-wa-body" class="draft-box"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
